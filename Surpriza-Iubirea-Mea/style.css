@@ -1,0 +1,823 @@
+
+:root {
+  --bg: #09070c;
+  --panel: #151018;
+  --pink: #f51673;
+  --pink-light: #f8aaca;
+  --text: #f5dce7;
+  --muted: #c7b5c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 15%, #281522 0%, transparent 42%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+}
+
+/* INTRO */
+
+.intro {
+  min-height: 100svh;
+  padding: 70px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.eyebrow {
+  color: var(--pink);
+  font-size: .72rem;
+  letter-spacing: .22em;
+  line-height: 1.7;
+}
+
+h1 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2.4rem, 9vw, 4.4rem);
+  font-weight: 400;
+}
+
+.subtitle,
+.hint {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* INIMIOARA */
+
+.heart-button {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 35px 0 15px;
+  border: 0;
+  background: transparent;
+  color: var(--pink);
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  animation: heartFloat 3s ease-in-out infinite;
+}
+
+.heart-art {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 150px;
+  line-height: 1;
+  color: #ee9fbe;
+  text-shadow: 0 0 18px #e77da866, 0 0 55px #e77da833;
+  transform: rotate(-45deg);
+  transition: transform .35s ease, color .35s ease;
+}
+
+.heart-button:active .heart-art {
+  transform: rotate(-45deg) scale(1.13);
+  color: var(--pink-light);
+}
+
+.tap-label {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #351827;
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* SURPRIZA */
+
+.surprise {
+  position: relative;
+  min-height: 100svh;
+  padding: 90px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.surprise h2,
+.section-heading h2,
+.final-note h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  color: var(--pink-light);
+}
+
+.personal-message {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.primary-button {
+  margin-top: 25px;
+  border: 1px solid #e9a1c2;
+  border-radius: 30px;
+  padding: 14px 25px;
+  color: white;
+  background: #9c3d6c;
+  transition: .2s;
+}
+
+.primary-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ff69a555;
+}
+
+.burst-area {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burst-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: var(--pink);
+  font-size: var(--size, 20px);
+  white-space: nowrap;
+  animation: burst 2.5s ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.3);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
+      rotate(var(--rotation))
+      scale(1.1);
+  }
+}
+
+/* POVESTEA NOASTRĂ */
+
+.content-section {
+  max-width: 900px;
+  margin: auto;
+  padding: 70px 18px 60px;
+}
+
+.section-heading {
+  margin: 35px auto;
+}
+
+.timer-card,
+.reasons-card,
+.final-note {
+  padding: 28px 20px;
+  margin: 25px 0 65px;
+  border: 1px solid #75445e66;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1d1420, #100c13);
+}
+
+.timer {
+  color: var(--pink-light);
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  line-height: 1.8;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-caption,
+.gallery figcaption {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* GALERIE FOTO */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 25px 0 75px;
+}
+
+.gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #75445e66;
+  border-radius: 17px;
+  background: var(--panel);
+}
+
+.gallery figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery figure:first-child img {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery figcaption {
+  padding: 12px 8px;
+}
+
+/* MOTIVE */
+
+.reasons-card {
+  text-align: left;
+}
+
+.reasons-card ol {
+  padding-left: 28px;
+  columns: 2;
+  column-gap: 35px;
+}
+
+.reasons-card li {
+  padding: 7px 4px;
+  color: #f5dce7;
+  line-height: 1.5;
+  break-inside: avoid;
+}
+
+/* FINAL */
+
+.final-note {
+  max-width: 900px;
+  margin: 50px auto 90px;
+}
+
+.final-note p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.final-heart {
+  color: var(--pink);
+  font-size: 45px;
+}
+
+.signature {
+  color: var(--pink-light) !important;
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+}
+
+/* BUTON MUZICĂ */
+
+.music-button {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 20;
+  border: 1px solid #d88cad;
+  border-radius: 30px;
+  padding: 12px 16px;
+  color: white;
+  background: #241521ed;
+}
+
+/* ELEMENTE ASCUNSE */
+
+.hidden {
+  display: none !important;
+}
+
+/* PAGINI INTERMEDIARE */
+
+.experience-page {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 65px 20px;
+  min-height: 400px;
+  color: white;
+}
+
+.experience-page h1 {
+  color: #ff80b5;
+  margin-bottom: 20px;
+}
+
+.love-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 45px;
+  min-height: 80px;
+}
+
+.love-buttons button,
+#startQuizBtn,
+#nextQuestionBtn {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+#yesLoveBtn {
+  background: #ff65a5;
+  color: white;
+  box-shadow: 0 0 18px #ff65a555;
+}
+
+#noLoveBtn {
+  background: #444;
+  color: white;
+  position: relative;
+  z-index: 5;
+}
+
+#yesLoveBtn:hover,
+#startQuizBtn:hover,
+#nextQuestionBtn:hover {
+  transform: scale(1.08);
+}
+
+.accepted-heart {
+  font-size: 85px;
+  animation: acceptedPulse 1s infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes acceptedPulse {
+  50% { transform: scale(1.2); }
+}
+
+#startQuizBtn,
+#nextQuestionBtn {
+  background: #ff65a5;
+  color: white;
+  margin-top: 25px;
+}
+
+/* QUIZ */
+
+.quiz-card {
+  background: #1c1c1c;
+  border: 1px solid #ff65a566;
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 25px;
+  box-shadow: 0 0 20px #ff65a522;
+}
+
+#quizProgress {
+  color: #ff91bd;
+  font-weight: bold;
+}
+
+#quizQuestion {
+  font-size: 21px;
+  margin-bottom: 25px;
+}
+
+.quiz-answer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid #555;
+  border-radius: 12px;
+  background: #292929;
+  color: white;
+  font-size: 15px;
+  text-align: left;
+}
+
+.quiz-answer:hover:not(:disabled) {
+  border-color: #ff65a5;
+  background: #382432;
+}
+
+.quiz-answer:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.quiz-answer.correct {
+  border: 2px solid #35cf80;
+  background: #153c2a;
+}
+
+.quiz-answer.wrong {
+  border: 2px solid #ff5252;
+  background: #421d24;
+}
+
+.quiz-icon {
+  font-size: 21px;
+  margin-left: 12px;
+}
+
+#quizFeedback {
+  font-weight: bold;
+  margin-top: 20px;
+  color: #ff91bd;
+}
+
+#quizResult {
+  color: #ff80b5;
+  margin-top: 30px;
+}
+
+/* UNIVERSUL JOCURILOR */
+
+.interactive-world {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 20px;
+  color: white;
+}
+
+.interactive-title {
+  margin-bottom: 35px;
+}
+
+.interactive-title h1 {
+  color: #ff80b5;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+}
+
+.interactive-title p {
+  color: #ccc;
+}
+
+.game-counter {
+  color: #ff9ac4 !important;
+  font-weight: 700;
+}
+
+/* CARDURI JOC */
+
+.game-card {
+  background: linear-gradient(145deg, #1d1b20, #111);
+  border: 1px solid #ff70ad66;
+  border-radius: 22px;
+  padding: 28px 20px;
+  margin: 25px 0;
+  text-align: center;
+  box-shadow: 0 5px 25px #00000055;
+  overflow: hidden;
+  animation: cardAppear .5s ease both;
+}
+
+.game-card h2 {
+  color: #ff85b8;
+  margin-bottom: 15px;
+}
+
+.game-card p {
+  line-height: 1.7;
+}
+
+.game-button,
+.big-game-button,
+.envelope {
+  background: #ff69a5;
+  color: white;
+  border: 0;
+  border-radius: 25px;
+  padding: 13px 23px;
+  margin: 12px 5px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.game-button:hover,
+.big-game-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ff69a577;
+}
+
+.big-game-button {
+  font-size: 55px;
+  background: transparent;
+}
+
+.game-result {
+  color: #ff9ac4;
+  font-weight: bold;
+  margin-top: 20px;
+  min-height: 25px;
+}
+
+/* SLIDER */
+
+.game-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+#loveSlider {
+  width: 90%;
+  accent-color: #ff69a5;
+  margin-top: 25px;
+}
+
+#lovePercentage {
+  font-size: 35px;
+  color: #ff80b5;
+}
+
+/* ROATĂ */
+
+#wheel {
+  width: 150px;
+  height: 150px;
+  border: 8px solid #ff80b5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  margin: 25px auto;
+  background: radial-gradient(circle, #4a1f37, #151015);
+  box-shadow: 0 0 25px #ff69a555;
+}
+
+@keyframes wheelSpin {
+  to { transform: rotate(1440deg); }
+}
+
+/* LACĂT */
+
+#secretCode {
+  display: block;
+  margin: 20px auto;
+  width: 180px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ff80b5;
+  background: #242024;
+  color: white;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 8px;
+}
+
+.secret-hint {
+  color: #ff9ac4;
+  font-size: 13px;
+}
+
+/* PLICURI */
+
+.envelopes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.envelope {
+  font-size: 48px;
+  background: transparent;
+  border: 1px solid #ff80b5;
+  border-radius: 15px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope span {
+  font-size: 13px;
+}
+
+/* INIMIOARE ASCUNSE */
+
+#heartHunt {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  max-width: 400px;
+  margin: 25px auto;
+}
+
+.hunt-heart {
+  border: 1px solid #ff80b555;
+  border-radius: 12px;
+  background: #292129;
+  color: #ff80b5;
+  font-size: 25px;
+  padding: 13px 3px;
+  min-width: 0;
+}
+
+.hunt-heart.found {
+  background: #472239;
+  opacity: .6;
+  cursor: default;
+}
+
+/* QUIZ PERSONAL */
+
+.personal-option {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: #292329;
+  color: white;
+  border: 1px solid #66505d;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.personal-option.correct {
+  background: #153c2a;
+  border: 2px solid #35cf80;
+}
+
+.personal-option.wrong {
+  background: #421d24;
+  border: 2px solid #ff5252;
+}
+
+.personal-option:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* MESAJ SECRET */
+
+#wordOptions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 25px 0;
+}
+
+.word-piece {
+  background: #472239;
+  border: 1px solid #ff80b5;
+  color: white;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.word-piece.selected {
+  background: #ff69a5;
+}
+
+/* TRANZIȚIA DINTRE JOCURI */
+
+.game-transition {
+  text-align: center;
+  margin: 25px 0 65px;
+  padding: 25px 18px;
+  border: 1px solid #75445e88;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #251522, #120d14);
+}
+
+.game-transition p {
+  color: #ffacd0;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.game-transition button {
+  margin-top: 8px;
+}
+
+/* ANIMAȚII */
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TELEFON */
+
+@media (max-width: 560px) {
+  .intro {
+    padding-top: 45px;
+  }
+
+  .heart-button {
+    width: 190px;
+    height: 190px;
+  }
+
+  .heart-art {
+    font-size: 132px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery figure:first-child {
+    grid-column: auto;
+  }
+
+  .gallery figure:first-child img,
+  .gallery img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .reasons-card ol {
+    columns: 1;
+  }
+
+  .music-button {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .interactive-world {
+    padding: 10px;
+  }
+
+  .game-card {
+    padding: 22px 12px;
+  }
+
+  #heartHunt {
+    gap: 7px;
+  }
+
+  .hunt-heart {
+    font-size: 21px;
+    padding: 12px 2px;
+  }
+}
+
+/* REDUCEREA ANIMAȚIILOR DACĂ ESTE ACTIVATĂ ÎN SISTEM */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

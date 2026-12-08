@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09070c">
+  <meta name="description" content="O surpriză specială pentru Ana Maria.">
+  <title>Pentru Iubita Mea ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<main>
+
+  <!-- INTRODUCERE -->
+  <section class="intro" id="intro">
+    <p class="eyebrow">AM PREGĂTIT CEVA PENTRU TINE</p>
+    <h1>Pentru Nevasta Mea</h1>
+    <p class="subtitle">Am o mică surpriză pentru tine...</p>
+
+    <button class="heart-button" id="heartButton" aria-label="Apasă pentru surpriză">
+      <span class="heart-art" aria-hidden="true">♥</span>
+      <span class="tap-label">Apasă aici</span>
+    </button>
+
+    <p class="hint">Cu drag, pentru tine.</p>
+  </section>
+
+  <!-- SURPRIZA CU INIMIOARE -->
+  <section class="surprise hidden" id="surprise">
+    <div class="burst-area" id="burstArea" aria-hidden="true"></div>
+
+    <p class="eyebrow">DIN TOT SUFLETUL MEU</p>
+    <h2>Te iubesc, Gurițaaa Meaaa!</h2>
+
+    <p class="personal-message">
+      Chiar dacă distanța ne desparte, în sufletul meu vei fi mereu aproape.
+      Îți mulțumesc că faci parte din viața mea și că faci din zilele mele negre niște zile colorate.
+    </p>
+
+    <button class="primary-button" id="continueButton">
+      Continuă surpriza
+    </button>
+  </section>
+
+  <!-- POVESTEA NOASTRĂ -->
+  <section class="content-section hidden" id="content">
+
+    <div class="section-heading">
+      <p class="eyebrow">POVESTEA NOASTRĂ</p>
+      <h2>Tu și eu</h2>
+      <p class="subtitle">
+        Câteva amintiri și câteva dintre motivele pentru care ești specială.
+      </p>
+    </div>
+
+    <!-- CRONOMETRU -->
+    <div class="timer-card">
+      <p class="eyebrow">DE CÂND A ÎNCEPUT POVESTEA NOASTRĂ</p>
+      <div class="timer" id="relationshipTimer">Se calculează...</div>
+      <p class="timer-caption">și fiecare secundă contează.</p>
+    </div>
+
+    <!-- POZE -->
+    <div class="section-heading">
+      <p class="eyebrow">AMINTIRILE NOASTRE</p>
+      <h2>Momente cu tine</h2>
+    </div>
+
+    <div class="gallery">
+      <figure>
+        <img src="assets/poza1.jpg" alt="O amintire împreună" loading="lazy">
+        <figcaption>Un moment pe care îl păstrez în suflet.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/poza2.jpg" alt="O altă amintire împreună" loading="lazy">
+        <figcaption>Încă o amintire frumoasă.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/poza3.jpg" alt="Noi doi" loading="lazy">
+        <figcaption>Tu faci momentele speciale.</figcaption>
+      </figure>
+    </div>
+
+    <!-- 100 DE MOTIVE -->
+    <div class="section-heading reasons-heading">
+      <p class="eyebrow">100 DE MOTIVE</p>
+      <h2>De ce te iubesc</h2>
+      <p class="subtitle">Și tot nu ar fi de ajuns să le scriu pe toate.</p>
+    </div>
+
+    <div class="reasons-card">
+      <ol id="reasonsList"></ol>
+    </div>
+
+  </section>
+
+  <!-- ÎNTREBAREA DACĂ MĂ MAI IUBEȘTE -->
+  <section id="loveQuestionPage" class="experience-page hidden">
+    <p class="eyebrow">AM O ÎNTREBARE IMPORTANTĂ</p>
+    <h1>Mă mai iubești? ❤️</h1>
+    <p>Am o întrebare foarte importantă pentru tine...</p>
+
+    <div class="love-buttons">
+      <button id="yesLoveBtn">DA ❤️</button>
+      <button id="noLoveBtn">NU 🙃</button>
+    </div>
+  </section>
+
+  <!-- RĂSPUNSUL DA -->
+  <section id="loveAcceptedPage" class="experience-page hidden">
+    <div class="accepted-heart">❤️</div>
+    <h1>SUPERRR! ❤️</h1>
+    <h2>AI ALES CORECT!</h2>
+
+    <p>
+      Știam eu că o să alegi DA! Hai să continuăm povestea noastră.
+      Mai am câteva surprize pentru tine! ❤️
+    </p>
+
+    <button id="startQuizBtn">CONTINUĂM? ❤️</button>
+  </section>
+
+  <!-- QUIZUL PRINCIPAL -->
+  <section id="quizPage" class="experience-page hidden">
+    <h1>Hai să vedem cât de bine ne cunoaștem! ❤️</h1>
+
+    <p id="quizProgress">Întrebarea 1 din 5</p>
+
+    <div class="quiz-card">
+      <h2 id="quizQuestion"></h2>
+      <div id="quizAnswers"></div>
+      <p id="quizFeedback"></p>
+
+      <button id="nextQuestionBtn" class="hidden">
+        URMĂTOAREA ÎNTREBARE →
+      </button>
+    </div>
+
+    <h3 id="quizResult"></h3>
+  </section>
+
+  <!-- CELE 12 JOCULEȚE -->
+  <section class="interactive-world hidden" id="interactiveWorld">
+
+    <div class="interactive-title">
+      <p class="eyebrow">DOAR PENTRU TINE</p>
+      <h1>Universul nostru ❤️</h1>
+      <p>12 joculețe pregătite special pentru tine. Ia-le pe rând! ❤️</p>
+      <p class="game-counter" id="gameCounter">Jocul 1 din 12</p>
+    </div>
+
+    <!-- JOCUL 1 -->
+    <section class="game-card">
+      <h2>Cutia cu surprize</h2>
+      <p>Apasă pe cutie și descoperă ce am pregătit.</p>
+      <button id="giftButton" class="big-game-button">🎁</button>
+      <p id="giftResult" class="game-result"></p>
+    </section>
+
+    <!-- JOCUL 2 -->
+    <section class="game-card">
+      <h2>Cât de mult mă iubești?</h2>
+      <p>Mută cursorul până la valoarea dorită.</p>
+      <input type="range" id="loveSlider" min="0" max="100" value="50">
+      <h2 id="lovePercentage">50%</h2>
+      <p id="sliderMessage">Mai vreau iubire! ❤️</p>
+    </section>
+
+    <!-- JOCUL 3 -->
+    <section class="game-card">
+      <h2>Roata norocului</h2>
+      <p>Învârte roata și află provocarea ta.</p>
+      <div id="wheel">❤️</div>
+      <button id="spinButton" class="game-button">ÎNVÂRTE ROATA</button>
+      <p id="wheelResult" class="game-result"></p>
+    </section>
+
+    <!-- JOCUL 4 -->
+    <section class="game-card">
+      <h2>Lacătul secret</h2>
+      <p>Descoperă codul secret din 4 cifre.</p>
+      <p class="secret-hint">Indiciu: O data importanta</p>
+      <input type="password" id="secretCode" maxlength="4" placeholder="0000" inputmode="numeric">
+      <button id="unlockButton" class="game-button">DESCUIE</button>
+      <p id="lockResult" class="game-result"></p>
+    </section>
+
+    <!-- JOCUL 5 -->
+    <section class="game-card">
+      <h2>Alege un plic</h2>
+      <p>Fiecare plic ascunde ceva pentru tine.</p>
+
+      <div class="envelopes">
+        <button class="envelope" data-letter="0">💌<span>1</span></button>
+        <button class="envelope" data-letter="1">💌<span>2</span></button>
+        <button class="envelope" data-letter="2">💌<span>3</span></button>
+      </div>
+
+      <p id="letterResult" class="game-result"></p>
+    </section>
+
+    <!-- JOCUL 6 -->
+    <section class="game-card">
+      <h2>Adevărat sau Fals?</h2>
+      <h3 id="trueFalseQuestion"></h3>
+
+      <div class="game-options">
+        <button id="trueButton" class="game-button">ADEVĂRAT</button>
+        <button id="falseButton" class="game-button">FALS</button>
+      </div>
+
+      <p id="trueFalseResult" class="game-result"></p>
+      <p id="trueFalseProgress"></p>
+    </section>
+
+    <!-- JOCUL 7 -->
+    <section class="game-card">
+      <h2>Găsește inimioarele</h2>
+      <p>Găsește toate cele 15 inimioare ascunse!</p>
+      <div id="heartHunt"></div>
+      <p id="heartProgress" class="game-result">
+        Ai găsit 0 din 15 inimioare.
+      </p>
+    </section>
+
+    <!-- JOCUL 8 -->
+    <section class="game-card">
+      <h2>Mașina timpului</h2>
+      <p>Unde vrei să călătorim?</p>
+
+      <div class="game-options">
+        <button class="time-button game-button" data-time="past">Trecut</button>
+        <button class="time-button game-button" data-time="present">Prezent</button>
+        <button class="time-button game-button" data-time="future">Viitor</button>
+      </div>
+
+      <p id="timeResult" class="game-result"></p>
+    </section>
+
+    <!-- JOCUL 9 -->
+    <section class="game-card">
+      <h2>Generatorul de întâlniri</h2>
+      <p>Hai să vedem ce am putea face împreună.</p>
+      <button id="dateButton" class="game-button">SURPRINDE-MĂ</button>
+      <p id="dateResult" class="game-result"></p>
+    </section>
+
+    <!-- JOCUL 10 -->
+    <section class="game-card">
+      <h2>Cât de bine mă cunoști?</h2>
+      <p>Un mic test despre mine.</p>
+
+      <h3 id="personalQuestion"></h3>
+      <div id="personalAnswers"></div>
+
+      <p id="personalFeedback" class="game-result"></p>
+
+      <button id="personalNext" class="game-button hidden">
+        URMĂTOAREA
+      </button>
+
+      <h3 id="personalScore"></h3>
+    </section>
+
+    <!-- JOCUL 11 -->
+    <section class="game-card">
+      <h2>Descoperă mesajul secret</h2>
+      <p>Aranjează cuvintele în ordinea corectă.</p>
+
+      <div id="wordOptions"></div>
+      <p id="wordAnswer"></p>
+
+      <button id="checkWords" class="game-button">VERIFICĂ</button>
+      <p id="wordResult" class="game-result"></p>
+    </section>
+
+    <!-- JOCUL 12 -->
+    <section class="game-card">
+      <h2>Butonul infinit</h2>
+      <p>Apasă dacă mă iubești!</p>
+
+      <button id="infiniteButton" class="big-game-button">❤️</button>
+
+      <p id="infiniteResult" class="game-result"></p>
+      <p id="infiniteCount">Apăsări: 0</p>
+    </section>
+
+    <!-- TRECEREA ÎNTRE JOCURI -->
+    <div class="game-transition hidden" id="gameTransition">
+      <p id="nextGameMessage">Urmează următorul joculețzzz ❤️</p>
+
+      <button id="nextGameButton" class="primary-button">
+        URMĂTORUL JOCULEȚ ❤️
+      </button>
+    </div>
+
+  </section>
+
+  <!-- MESAJ FINAL -->
+  <section class="final-note hidden" id="finalNote">
+    <span class="final-heart">♥</span>
+    <h2>Și încă un lucru...</h2>
+
+    <p>
+      Indiferent de câte cuvinte aș scrie, tot nu ar fi suficiente
+      ca să-ți arăt cât însemni pentru mine.
+    </p>
+
+    <p class="signature">Cu iubire, mereu. ❤️</p>
+  </section>
+
+</main>
+
+<!-- MUZICĂ -->
+<button class="music-button" id="musicButton" type="button" aria-pressed="false">
+  ♫ Pornește muzica
+</button>
+
+<audio id="backgroundMusic" src="assets/melodie.mp3" loop preload="none"></audio>
+</body>
+</html>
